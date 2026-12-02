@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 
 interface CheckboxProps {
   checked: boolean;
-  indeterminate?: boolean;
-  disabled?: boolean;
+  indeterminate?: boolean | undefined;
+  disabled?: boolean | undefined;
   label: string;
   onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }

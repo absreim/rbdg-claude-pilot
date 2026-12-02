@@ -1,9 +1,9 @@
 import type { MouseEvent } from 'react';
-import type { GridColDef, GridLocaleText, GridSortModel, GridValidRowModel } from '../types';
-import { cx } from '../utils/classNames';
-import { CHECKBOX_COLUMN_WIDTH, getColumnAlign, getColumnFlexStyle } from '../utils/columns';
-import { Checkbox } from './Checkbox';
-import { SortIcon } from './icons';
+import type { GridColDef, GridLocaleText, GridSortModel, GridValidRowModel } from '../types.js';
+import { cx } from '../utils/classNames.js';
+import { CHECKBOX_COLUMN_WIDTH, getColumnAlign, getColumnFlexStyle } from '../utils/columns.js';
+import { Checkbox } from './Checkbox.js';
+import { SortIcon } from './icons.js';
 
 interface GridColumnHeadersProps<R extends GridValidRowModel> {
   columns: readonly GridColDef<R, any>[];

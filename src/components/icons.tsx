@@ -1,4 +1,4 @@
-import type { GridSortDirection } from '../types';
+import type { GridSortDirection } from '../types.js';
 
 export function SortIcon({ direction }: { direction: GridSortDirection | null }) {
   return (

@@ -1,0 +1,9 @@
+{
+  // Editor only. In this repo the package isn't installed, so map its name to
+  // the source. The smoke run uses tsconfig.smoke.json, which checks the
+  // installed tarball instead.
+  "extends": "./tsconfig.smoke.json",
+  "compilerOptions": {
+    "paths": { "react-bootstrap-data-grid": ["../../src/index.ts"] }
+  }
+}

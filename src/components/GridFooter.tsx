@@ -1,7 +1,7 @@
 import { useId } from 'react';
-import type { GridLocaleText } from '../types';
-import { cx } from '../utils/classNames';
-import { getPageItems } from '../utils/pagination';
+import type { GridLocaleText } from '../types.js';
+import { cx } from '../utils/classNames.js';
+import { getPageItems } from '../utils/pagination.js';
 
 interface GridFooterProps {
   locale: GridLocaleText;

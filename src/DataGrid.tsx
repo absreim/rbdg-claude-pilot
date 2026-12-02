@@ -7,11 +7,11 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from 'react';
-import { GridColumnHeaders } from './components/GridColumnHeaders';
-import { GridFooter } from './components/GridFooter';
-import { GridRow } from './components/GridRow';
-import { useControlledState } from './hooks/useControlledState';
-import { DEFAULT_LOCALE_TEXT } from './localeText';
+import { GridColumnHeaders } from './components/GridColumnHeaders.js';
+import { GridFooter } from './components/GridFooter.js';
+import { GridRow } from './components/GridRow.js';
+import { useControlledState } from './hooks/useControlledState.js';
+import { DEFAULT_LOCALE_TEXT } from './localeText.js';
 import type {
   DataGridProps,
   GridPaginationModel,
@@ -19,10 +19,10 @@ import type {
   GridRowSelectionModel,
   GridSortModel,
   GridValidRowModel,
-} from './types';
-import { cx } from './utils/classNames';
-import { CHECKBOX_COLUMN_WIDTH, DEFAULT_COLUMN_WIDTH, DEFAULT_MIN_WIDTH } from './utils/columns';
-import { nextSortModel, sortRows } from './utils/sort';
+} from './types.js';
+import { cx } from './utils/classNames.js';
+import { CHECKBOX_COLUMN_WIDTH, DEFAULT_COLUMN_WIDTH, DEFAULT_MIN_WIDTH } from './utils/columns.js';
+import { nextSortModel, sortRows } from './utils/sort.js';
 
 const EMPTY_SORT: GridSortModel = [];
 const EMPTY_SELECTION: GridRowSelectionModel = [];

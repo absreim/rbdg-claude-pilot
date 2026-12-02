@@ -1,4 +1,4 @@
-import type { GridLocaleText } from './types';
+import type { GridLocaleText } from './types.js';
 
 export const DEFAULT_LOCALE_TEXT: GridLocaleText = {
   noRows: 'No rows',

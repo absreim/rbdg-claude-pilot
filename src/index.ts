@@ -1,5 +1,5 @@
-export { DataGrid } from './DataGrid';
-export { DEFAULT_LOCALE_TEXT } from './localeText';
+export { DataGrid } from './DataGrid.js';
+export { DEFAULT_LOCALE_TEXT } from './localeText.js';
 export type {
   BootstrapThemeColor,
   DataGridProps,
@@ -20,4 +20,4 @@ export type {
   GridSortItem,
   GridSortModel,
   GridValidRowModel,
-} from './types';
+} from './types.js';

@@ -1,9 +1,9 @@
 import { memo, type MouseEvent } from 'react';
-import type { GridCellParams, GridColDef, GridLocaleText, GridRowId, GridValidRowModel } from '../types';
-import { cx } from '../utils/classNames';
-import { CHECKBOX_COLUMN_WIDTH, formatCellValue, getCellValue, getColumnAlign, getColumnFlexStyle } from '../utils/columns';
-import { Checkbox } from './Checkbox';
-import { BooleanIcon } from './icons';
+import type { GridCellParams, GridColDef, GridLocaleText, GridRowId, GridValidRowModel } from '../types.js';
+import { cx } from '../utils/classNames.js';
+import { CHECKBOX_COLUMN_WIDTH, formatCellValue, getCellValue, getColumnAlign, getColumnFlexStyle } from '../utils/columns.js';
+import { Checkbox } from './Checkbox.js';
+import { BooleanIcon } from './icons.js';
 
 export interface GridRowProps<R extends GridValidRowModel> {
   row: R;
@@ -21,11 +21,11 @@ export interface GridRowProps<R extends GridValidRowModel> {
   /** Column index that currently holds the grid's single tab stop in this row, or -1. */
   tabStopCol: number;
   locale: GridLocaleText;
-  className?: string;
+  className?: string | undefined;
   odd: boolean;
   onRowClick: (event: MouseEvent<HTMLElement>, row: R, id: GridRowId, rowIndex: number) => void;
   onCheckboxChange: (id: GridRowId, rowIndex: number, shiftKey: boolean) => void;
-  onCellClick?: (params: GridCellParams<R>, event: MouseEvent<HTMLElement>) => void;
+  onCellClick?: ((params: GridCellParams<R>, event: MouseEvent<HTMLElement>) => void) | undefined;
 }
 
 function GridRowInner<R extends GridValidRowModel>({

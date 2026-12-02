@@ -1,0 +1,5 @@
+{
+  // Node-style ESM resolution: relative imports in .d.ts files need extensions.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext" }
+}

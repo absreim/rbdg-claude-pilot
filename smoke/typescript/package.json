@@ -1,0 +1,18 @@
+{
+  "name": "bsdg-smoke-typescript",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "tsc -p tsconfig.bundler.json && tsc -p tsconfig.nodenext.json && echo 'typescript: OK'"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

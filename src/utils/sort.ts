@@ -1,5 +1,5 @@
-import type { GridColDef, GridSortModel, GridValidRowModel } from '../types';
-import { getCellValue } from './columns';
+import type { GridColDef, GridSortModel, GridValidRowModel } from '../types.js';
+import { getCellValue } from './columns.js';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 

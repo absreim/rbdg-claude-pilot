@@ -1,0 +1,13 @@
+{
+  "name": "bsdg-smoke-node-ssr",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node render.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

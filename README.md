@@ -71,9 +71,36 @@ npm run dev        # playground at http://localhost:5173 (Vite, renders from sou
 npm test           # Vitest + Testing Library
 npm run typecheck
 npm run build      # dist/index.js (ESM), dist/*.d.ts, dist/styles.css, dist/scss/_data-grid.scss
+npm run verify:package   # build, pack, and test the tarball in real consumer apps
 ```
 
-`examples/nextjs` is a Next.js 16 App Router app that installs the packed tarball (`npm pack --pack-destination examples`) and renders the grid from a Server Component.
+### Verifying the published package
+
+`npm test` exercises the source. `npm run verify:package` ([`scripts/verify-package.mjs`](scripts/verify-package.mjs)) tests what users would actually install: it runs `npm pack`, then checks the tarball from the outside.
+
+| Step | What it catches |
+| --- | --- |
+| contents | `exports` targets missing from the tarball; stray files packed |
+| `publint --strict` | `package.json` mistakes (`exports`, `files`, `type`, …) |
+| `attw --profile esm-only` | types that don't resolve under `bundler` or `node16`/`nodenext` |
+| consumer: `node-ssr` | plain Node ESM import, every `exports` subpath resolves, the `"use client"` banner, imports of anything but the peer dependencies, `renderToString` |
+| consumer: `typescript` | the published `.d.ts` files under `Bundler` and `NodeNext` resolution, with `skipLibCheck` off and `exactOptionalPropertyTypes` on |
+| consumer: `vite` | a Vite production build with `styles.css`, plus the SCSS partial imported by bare path and through `pkg:`, with a `$table-*` override that reaches the `--bsdg-*` tokens |
+| consumer: `nextjs` | `next build` of [`examples/nextjs`](examples/nextjs), an App Router page that renders the grid from a Server Component |
+| browser: `vite`, `nextjs` | each app served and opened in Chromium by Playwright: it renders, both stylesheets apply, sorting and selection work, and no console errors (hydration mismatches included) |
+
+Each consumer (under [`smoke/`](smoke), plus `examples/nextjs`) is copied to a temp directory outside this repo before installing the tarball, so this repo's `node_modules` can't hide a missing dependency. The consumers install and build in parallel; a full run takes about 15 seconds with a warm npm cache.
+
+```bash
+npm run verify:package -- --only=vite,nextjs   # some consumers only
+npm run verify:package -- --skip-build         # reuse the current dist/
+npm run verify:package -- --no-browser         # skip Playwright
+npm run verify:package -- --keep               # keep the temp dir (always kept on failure)
+```
+
+The browser step needs Chromium once: `npx playwright install chromium`. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs it on Node 20.19 and 24.
+
+To run the Next.js example by hand, pack into `examples/` (`npm pack --pack-destination examples`), then `npm install` and `npm run dev` in `examples/nextjs`.
 
 ## Not yet built
 

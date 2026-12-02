@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { GridAlignment, GridColDef, GridLocaleText, GridValidRowModel } from '../types';
+import type { GridAlignment, GridColDef, GridLocaleText, GridValidRowModel } from '../types.js';
 
 export const DEFAULT_COLUMN_WIDTH = 150;
 export const DEFAULT_MIN_WIDTH = 50;

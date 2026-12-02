@@ -1,0 +1,9 @@
+// The same path, through Sass's `pkg:` importer.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+.pkg-importer-check {
+  @import "pkg:react-bootstrap-data-grid/scss/data-grid";
+}

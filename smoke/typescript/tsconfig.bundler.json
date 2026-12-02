@@ -1,0 +1,5 @@
+{
+  // Vite, Next.js and most bundler setups.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "module": "ESNext", "moduleResolution": "Bundler" }
+}
