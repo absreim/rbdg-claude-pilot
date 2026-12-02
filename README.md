@@ -1,0 +1,65 @@
+# react-bootstrap-data-grid
+
+A data grid for React that looks and themes like Bootstrap 5.3, because it's built on Bootstrap's own design tokens and components.
+
+- **ESM-only**, ships its own TypeScript types, and marks itself `"use client"`, so it works in Next.js App Router, Vite, and other modern React setups.
+- **React 18.3+ / 19**, **Bootstrap ~5.3.9** (peer dependencies).
+- **Flexbox layout** built from `div`s with full ARIA `grid` semantics, not `<table>`.
+
+## Install
+
+```bash
+npm install react-bootstrap-data-grid bootstrap
+```
+
+```tsx
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'react-bootstrap-data-grid/styles.css';
+import { DataGrid, type GridColDef } from 'react-bootstrap-data-grid';
+
+const columns: GridColDef<User>[] = [
+  { field: 'name', headerName: 'Name', flex: 1 },
+  { field: 'age', headerName: 'Age', type: 'number' },
+  { field: 'active', headerName: 'Active', type: 'boolean' },
+];
+
+<DataGrid aria-label="Users" rows={users} columns={columns} checkboxSelection />;
+```
+
+## Features (tier 1)
+
+| Area | What's included |
+| --- | --- |
+| Columns | `width`, `minWidth`, `maxWidth`, `flex`; `type` (`string`, `number`, `date`, `dateTime`, `boolean`) sets the default alignment, formatting and sort comparator; `valueGetter`, `valueFormatter`, `renderCell`, `renderHeader`, `cellClassName`, `headerClassName`, `description` (tooltip) |
+| Sorting | Click a header to cycle asc → desc → none; Shift+click to sort by several columns, with priority numbers; natural, locale-aware string order; nulls always sort last; custom `sortComparator`; controlled or uncontrolled; `sortingMode="server"` |
+| Pagination | Bootstrap `.pagination` and a page-size `.form-select`; clamps when rows shrink; controlled or uncontrolled; `paginationMode="server"` with `rowCount` |
+| Selection | `.form-check-input` checkboxes; select-all with an indeterminate state; Shift ranges; Ctrl/Cmd toggling; selection by row click; `isRowSelectable`; controlled or uncontrolled |
+| Look | `density` (`compact` = `.table-sm`), `striped`, `hover`, `bordered`, `variant` (any theme color); light and dark mode via `data-bs-theme` |
+| State | `loading` overlay with a `.spinner-border`, no-rows overlay, replaceable through `slots` |
+| Accessibility | `role="grid"` with row and column indexes, `aria-sort`, `aria-selected`, `aria-multiselectable`, a single tab stop, and arrow keys / Home / End / Ctrl+Home / Ctrl+End / PageUp / PageDown / Enter / Space; RTL-aware |
+| i18n | `localeText` overrides every built-in string |
+
+## Theming
+
+Every value is a `--bsdg-*` custom property that defaults to a Bootstrap token, for example `--bsdg-header-bg: var(--bs-tertiary-bg)` or `--bsdg-selected-bg: var(--bs-primary-bg-subtle)`. That means:
+
+- Customizing Bootstrap through Sass or CSS variables carries over to the grid automatically.
+- `data-bs-theme="dark"` works whether it sits on `<html>`, on a wrapper, or on the grid itself.
+- You can override any one grid token: `.my-grid { --bsdg-header-font-weight: 700; }`.
+
+See [`src/styles/data-grid.css`](src/styles/data-grid.css) for the full list.
+
+## Development
+
+```bash
+npm run dev        # playground at http://localhost:5173 (Vite, renders from source)
+npm test           # Vitest + Testing Library
+npm run typecheck
+npm run build      # dist/index.js (ESM), dist/*.d.ts, dist/styles.css
+```
+
+`examples/nextjs` is a Next.js 16 App Router app that installs the packed tarball (`npm pack --pack-destination examples`) and renders the grid from a Server Component.
+
+## Not yet built
+
+Column resizing and reordering, row virtualization (all rows on a page currently render), filtering and quick search, column visibility menu, cell editing, pinned columns, row grouping, export.

@@ -1,0 +1,331 @@
+/*
+ * Bootstrap Data Grid styles.
+ *
+ * Every visual value is a `--bsdg-*` custom property whose default is a
+ * Bootstrap 5.3 design token (`--bs-*`). Consequences:
+ *   - Sass/CSS-variable theming of Bootstrap flows into the grid automatically.
+ *   - `data-bs-theme="dark"` (on <html>, a wrapper, or the grid) just works.
+ *   - Any single grid token can be overridden on `.bsdg` or an ancestor.
+ *
+ * Requires Bootstrap's CSS (5.3.x): the grid uses `.form-check-input`,
+ * `.form-select`, `.pagination`, `.spinner-border` and `.visually-hidden`.
+ */
+
+.bsdg {
+  --bsdg-color: var(--bs-body-color);
+  --bsdg-bg: var(--bs-body-bg);
+  --bsdg-font-size: var(--bs-body-font-size);
+  --bsdg-border-color: var(--bs-border-color);
+  --bsdg-border-width: var(--bs-border-width);
+  --bsdg-border-radius: var(--bs-border-radius);
+
+  --bsdg-header-bg: var(--bs-tertiary-bg);
+  --bsdg-header-color: var(--bs-emphasis-color);
+  --bsdg-header-border-color: var(--bs-border-color);
+  --bsdg-header-font-weight: 600;
+  --bsdg-header-hover-bg: var(--bs-secondary-bg);
+
+  /* Same formulas Bootstrap uses for .table-striped / .table-hover. */
+  --bsdg-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.05);
+  --bsdg-hover-bg: rgba(var(--bs-emphasis-color-rgb), 0.075);
+  --bsdg-selected-bg: var(--bs-primary-bg-subtle);
+  --bsdg-selected-color: var(--bs-primary-text-emphasis);
+
+  --bsdg-focus-outline-color: rgba(var(--bs-primary-rgb), 0.75);
+  --bsdg-focus-outline-width: 2px;
+  --bsdg-sort-icon-color: var(--bs-secondary-color);
+  --bsdg-sort-icon-active-color: var(--bs-primary);
+  --bsdg-overlay-bg: rgba(var(--bs-body-bg-rgb), 0.6);
+  --bsdg-overlay-color: var(--bs-secondary-color);
+  --bsdg-spinner-color: var(--bs-primary);
+
+  /* Density: standard matches .table, compact matches .table-sm. */
+  --bsdg-cell-padding-y: 0.5rem;
+  --bsdg-cell-padding-x: 0.5rem;
+  --bsdg-checkbox-size: 1em;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--bsdg-color);
+  background-color: var(--bsdg-bg);
+  font-size: var(--bsdg-font-size);
+  border: var(--bsdg-border-width) solid var(--bsdg-border-color);
+  border-radius: var(--bsdg-border-radius);
+  /* clip, not hidden: a hidden box can still be scrolled by scrollIntoView(). */
+  overflow: clip;
+}
+
+.bsdg-density-compact {
+  --bsdg-cell-padding-y: 0.25rem;
+  --bsdg-cell-padding-x: 0.25rem;
+}
+.bsdg-density-comfortable {
+  --bsdg-cell-padding-y: 0.75rem;
+  --bsdg-cell-padding-x: 0.75rem;
+}
+
+/* Header tint from Bootstrap's subtle theme-color tokens (same family as .alert-*, .list-group-item-*). */
+.bsdg-variant-primary   { --bsdg-header-bg: var(--bs-primary-bg-subtle);   --bsdg-header-color: var(--bs-primary-text-emphasis);   --bsdg-header-border-color: var(--bs-primary-border-subtle); }
+.bsdg-variant-secondary { --bsdg-header-bg: var(--bs-secondary-bg-subtle); --bsdg-header-color: var(--bs-secondary-text-emphasis); --bsdg-header-border-color: var(--bs-secondary-border-subtle); }
+.bsdg-variant-success   { --bsdg-header-bg: var(--bs-success-bg-subtle);   --bsdg-header-color: var(--bs-success-text-emphasis);   --bsdg-header-border-color: var(--bs-success-border-subtle); }
+.bsdg-variant-info      { --bsdg-header-bg: var(--bs-info-bg-subtle);      --bsdg-header-color: var(--bs-info-text-emphasis);      --bsdg-header-border-color: var(--bs-info-border-subtle); }
+.bsdg-variant-warning   { --bsdg-header-bg: var(--bs-warning-bg-subtle);   --bsdg-header-color: var(--bs-warning-text-emphasis);   --bsdg-header-border-color: var(--bs-warning-border-subtle); }
+.bsdg-variant-danger    { --bsdg-header-bg: var(--bs-danger-bg-subtle);    --bsdg-header-color: var(--bs-danger-text-emphasis);    --bsdg-header-border-color: var(--bs-danger-border-subtle); }
+.bsdg-variant-light     { --bsdg-header-bg: var(--bs-light-bg-subtle);     --bsdg-header-color: var(--bs-light-text-emphasis);     --bsdg-header-border-color: var(--bs-light-border-subtle); }
+.bsdg-variant-dark      { --bsdg-header-bg: var(--bs-dark-bg-subtle);      --bsdg-header-color: var(--bs-dark-text-emphasis);      --bsdg-header-border-color: var(--bs-dark-border-subtle); }
+[class*='bsdg-variant-'] { --bsdg-header-hover-bg: var(--bsdg-header-bg); }
+
+/* ---- Layout ------------------------------------------------------------- */
+
+.bsdg-main {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.bsdg-scroller {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  /* Keep keyboard-focused rows from hiding under the sticky header. */
+  scroll-padding-top: calc(2 * var(--bsdg-cell-padding-y) + 1.5em + var(--bsdg-border-width));
+}
+
+.bsdg-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.bsdg-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: var(--bsdg-header-color);
+  background-color: var(--bsdg-header-bg);
+  border-bottom: var(--bsdg-border-width) solid var(--bsdg-header-border-color);
+  font-weight: var(--bsdg-header-font-weight);
+}
+
+.bsdg-header-row,
+.bsdg-row {
+  display: flex;
+  width: 100%;
+}
+
+.bsdg-body-empty {
+  min-height: 6rem;
+}
+
+/* ---- Cells -------------------------------------------------------------- */
+
+.bsdg-cell,
+.bsdg-header-cell {
+  /* Contains absolutely positioned content (e.g. Bootstrap's .visually-hidden)
+     so it can't escape the scroller and inflate the grid's scroll area. */
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--bsdg-cell-padding-y) var(--bsdg-cell-padding-x);
+  overflow: hidden;
+  outline: none;
+}
+
+.bsdg-cell:focus-visible,
+.bsdg-header-cell:focus-visible,
+.bsdg-cell:focus-within:has(:focus-visible) {
+  outline: var(--bsdg-focus-outline-width) solid var(--bsdg-focus-outline-color);
+  outline-offset: calc(-1 * var(--bsdg-focus-outline-width));
+}
+
+.bsdg-cell-content {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bsdg-align-start  { justify-content: flex-start; text-align: start; }
+.bsdg-align-center { justify-content: center;     text-align: center; }
+.bsdg-align-end    { justify-content: flex-end;   text-align: end; }
+
+.bsdg-boolean-icon {
+  vertical-align: -0.125em;
+}
+
+.bsdg-checkbox.form-check-input {
+  flex-shrink: 0;
+  margin: 0;
+  width: var(--bsdg-checkbox-size);
+  height: var(--bsdg-checkbox-size);
+  cursor: pointer;
+}
+.bsdg-checkbox.form-check-input:disabled {
+  cursor: default;
+}
+
+/* ---- Header cells & sorting -------------------------------------------- */
+
+.bsdg-header-cell {
+  gap: 0.25rem;
+  user-select: none;
+}
+.bsdg-header-cell.bsdg-align-end {
+  /* Sort icon sits on the inner side of right-aligned (numeric) headers. */
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+
+.bsdg-header-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bsdg-sortable {
+  cursor: pointer;
+}
+.bsdg-sortable:hover {
+  background-color: var(--bsdg-header-hover-bg);
+}
+
+.bsdg-sort-indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: var(--bsdg-sort-icon-color);
+  font-weight: var(--bs-body-font-weight);
+}
+
+.bsdg-sort-icon {
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.bsdg-sortable:hover .bsdg-sort-icon,
+.bsdg-sortable:focus-visible .bsdg-sort-icon {
+  opacity: 0.5;
+}
+.bsdg-sorted .bsdg-sort-indicator {
+  color: var(--bsdg-sort-icon-active-color);
+}
+.bsdg-sorted .bsdg-sort-icon,
+.bsdg-sorted:hover .bsdg-sort-icon {
+  opacity: 1;
+}
+.bsdg-sort-icon[data-direction='desc'] {
+  transform: rotate(180deg);
+}
+
+.bsdg-sort-priority {
+  font-size: 0.75em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsdg-sort-icon { transition: none; }
+}
+
+/* ---- Rows: striping / hover / selection --------------------------------- */
+/* Layered like Bootstrap tables: base bg, then an inset box-shadow "state" layer. */
+
+.bsdg-row {
+  background-color: var(--bsdg-bg);
+  border-bottom: var(--bsdg-border-width) solid var(--bsdg-border-color);
+  box-shadow: inset 0 0 0 9999px var(--bsdg-row-state-bg, var(--bsdg-row-accent-bg, transparent));
+}
+.bsdg-row:last-child {
+  border-bottom-width: 0;
+}
+.bsdg-striped .bsdg-row-odd {
+  --bsdg-row-accent-bg: var(--bsdg-striped-bg);
+}
+.bsdg-hover .bsdg-row:hover {
+  --bsdg-row-state-bg: var(--bsdg-hover-bg);
+}
+.bsdg-row-selected {
+  color: var(--bsdg-selected-color);
+  background-color: var(--bsdg-selected-bg);
+}
+
+.bsdg-bordered .bsdg-cell,
+.bsdg-bordered .bsdg-header-cell {
+  border-inline-end: var(--bsdg-border-width) solid var(--bsdg-border-color);
+}
+.bsdg-bordered .bsdg-cell:last-child,
+.bsdg-bordered .bsdg-header-cell:last-child {
+  border-inline-end-width: 0;
+}
+
+/* ---- Overlays ----------------------------------------------------------- */
+
+.bsdg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Sit below the header row. */
+  padding-top: calc(2 * var(--bsdg-cell-padding-y) + 1.5em);
+  color: var(--bsdg-overlay-color);
+}
+.bsdg-overlay-no-rows {
+  pointer-events: none;
+}
+.bsdg-overlay-loading {
+  background-color: var(--bsdg-overlay-bg);
+  color: var(--bsdg-spinner-color);
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+
+.bsdg-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border-top: var(--bsdg-border-width) solid var(--bsdg-border-color);
+  font-size: 0.875em;
+}
+
+.bsdg-footer-selection {
+  color: var(--bs-secondary-color);
+}
+
+.bsdg-footer-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 1rem;
+  margin-inline-start: auto;
+}
+
+.bsdg-page-size {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bsdg-page-size-label {
+  white-space: nowrap;
+}
+.bsdg-page-size-select.form-select {
+  width: auto;
+}
+
+.bsdg-displayed-rows {
+  white-space: nowrap;
+}
+
+.bsdg-pagination.pagination {
+  margin: 0;
+}
