@@ -41,13 +41,28 @@ const columns: GridColDef<User>[] = [
 
 ## Theming
 
-Every value is a `--bsdg-*` custom property that defaults to a Bootstrap token, for example `--bsdg-header-bg: var(--bs-tertiary-bg)` or `--bsdg-selected-bg: var(--bs-primary-bg-subtle)`. That means:
+Every value is a `--bsdg-*` custom property. Table-related ones default to Bootstrap's `$table-*` Sass variables, as `.table` does: for example `--bsdg-striped-bg` comes from `$table-striped-bg`, and the cell padding from `$table-cell-padding-y`/`-x` (with the `-sm` values for `density="compact"`). The rest default to Bootstrap tokens, for example `--bsdg-header-bg: var(--bs-tertiary-bg)` or `--bsdg-selected-bg: var(--bs-primary-bg-subtle)`.
 
-- Customizing Bootstrap through Sass or CSS variables carries over to the grid automatically.
+There are two stylesheets:
+
+- **`react-bootstrap-data-grid/styles.css`** is precompiled with Bootstrap's default Sass variables. Use it next to Bootstrap's compiled CSS.
+- **`react-bootstrap-data-grid/scss/data-grid`** is the SCSS source. If you compile Bootstrap from Sass, import it after Bootstrap so your variable overrides (`$table-*`, `$prefix`, `$font-weight-bold`, …) apply to the grid as well:
+
+  ```scss
+  $table-striped-bg-factor: .1;
+  @import "bootstrap/scss/bootstrap";
+  @import "react-bootstrap-data-grid/scss/data-grid"; // or "pkg:react-bootstrap-data-grid/scss/data-grid"
+  ```
+
+  It needs Bootstrap's functions, variables, variables-dark, maps and mixins to be imported first, and like Bootstrap 5.3 it is loaded with `@import`, not `@use`.
+
+With either stylesheet:
+
+- Customizing Bootstrap's CSS variables carries over to the grid.
 - `data-bs-theme="dark"` works whether it sits on `<html>`, on a wrapper, or on the grid itself.
-- You can override any one grid token: `.my-grid { --bsdg-header-font-weight: 700; }`.
+- You can override any one grid token: `.my-grid { --bsdg-header-font-weight: 600; }`.
 
-See [`src/styles/data-grid.css`](src/styles/data-grid.css) for the full list.
+See [`src/styles/_data-grid.scss`](src/styles/_data-grid.scss) for the full list.
 
 ## Development
 
@@ -55,7 +70,7 @@ See [`src/styles/data-grid.css`](src/styles/data-grid.css) for the full list.
 npm run dev        # playground at http://localhost:5173 (Vite, renders from source)
 npm test           # Vitest + Testing Library
 npm run typecheck
-npm run build      # dist/index.js (ESM), dist/*.d.ts, dist/styles.css
+npm run build      # dist/index.js (ESM), dist/*.d.ts, dist/styles.css, dist/scss/_data-grid.scss
 ```
 
 `examples/nextjs` is a Next.js 16 App Router app that installs the packed tarball (`npm pack --pack-destination examples`) and renders the grid from a Server Component.

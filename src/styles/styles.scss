@@ -1,0 +1,15 @@
+/*
+ * react-bootstrap-data-grid: precompiled styles, built with Bootstrap 5.3's
+ * default Sass variables. If you customize Bootstrap's Sass, import
+ * "react-bootstrap-data-grid/scss/data-grid" in your build instead.
+ * Every --bsdg-* custom property here can be overridden at runtime.
+ */
+
+// Bootstrap's configuration only: these imports output no CSS.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+
+@import "data-grid";

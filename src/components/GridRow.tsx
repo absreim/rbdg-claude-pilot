@@ -53,7 +53,7 @@ function GridRowInner<R extends GridValidRowModel>({
       aria-rowindex={ariaRowIndex}
       aria-selected={isSelectable || isSelected ? isSelected : undefined}
       data-id={id}
-      className={cx('bsdg-row', odd && 'bsdg-row-odd', isSelected && 'bsdg-row-selected', className)}
+      className={cx('bsdg-row', odd ? 'bsdg-row-odd' : 'bsdg-row-even', isSelected && 'bsdg-row-selected', className)}
       onClick={(e) => onRowClick(e, row, id, rowIndex)}
     >
       {checkboxSelection && (

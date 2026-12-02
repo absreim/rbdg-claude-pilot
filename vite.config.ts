@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 
 // Library build: ESM-only, React/Bootstrap left external. The stylesheet is not
 // imported from JS (that breaks SSR/RSC and leaks into .d.ts); `npm run build`
-// copies it to dist/styles.css and consumers import it next to Bootstrap's CSS.
+// runs scripts/build-styles.mjs, which writes dist/styles.css and dist/scss/.
 export default defineConfig({
   plugins: [react()],
   build: {

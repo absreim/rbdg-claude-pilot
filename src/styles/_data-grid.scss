@@ -1,47 +1,59 @@
-/*
- * Bootstrap Data Grid styles.
- *
- * Every visual value is a `--bsdg-*` custom property whose default is a
- * Bootstrap 5.3 design token (`--bs-*`). Consequences:
- *   - Sass/CSS-variable theming of Bootstrap flows into the grid automatically.
- *   - `data-bs-theme="dark"` (on <html>, a wrapper, or the grid) just works.
- *   - Any single grid token can be overridden on `.bsdg` or an ancestor.
- *
- * Requires Bootstrap's CSS (5.3.x): the grid uses `.form-check-input`,
- * `.form-select`, `.pagination`, `.spinner-border` and `.visually-hidden`.
- */
+// Bootstrap Data Grid styles (SCSS partial).
+//
+// Import this after Bootstrap's functions, variables, variables-dark, maps and
+// mixins (for example after `@import "bootstrap/scss/bootstrap";`). It reads
+// Bootstrap's Sass variables at that point, so your overrides of `$table-*`,
+// `$prefix`, `$font-weight-bold` and the rest carry over to the grid.
+//
+// Every visual value is a `--bsdg-*` custom property. Table-related ones default
+// to Bootstrap's `$table-*` variables, as `.table` does; the rest default to
+// Bootstrap's `--bs-*` tokens. Consequences:
+//   - Customizing Bootstrap through Sass or CSS variables flows into the grid.
+//   - `data-bs-theme="dark"` (on <html>, a wrapper, or the grid) just works.
+//   - Any single grid token can be overridden on `.bsdg` or an ancestor.
+//
+// Requires Bootstrap's CSS (5.3.x): the grid uses `.form-check-input`,
+// `.form-select`, `.pagination`, `.spinner-border` and `.visually-hidden`.
+
+// A table `th` uses the browser's bold unless `$table-th-font-weight` is set.
+$_bsdg-header-font-weight: $font-weight-bold;
+@if $table-th-font-weight != null {
+  $_bsdg-header-font-weight: $table-th-font-weight;
+}
 
 .bsdg {
-  --bsdg-color: var(--bs-body-color);
-  --bsdg-bg: var(--bs-body-bg);
-  --bsdg-font-size: var(--bs-body-font-size);
-  --bsdg-border-color: var(--bs-border-color);
-  --bsdg-border-width: var(--bs-border-width);
-  --bsdg-border-radius: var(--bs-border-radius);
+  --bsdg-color: #{$table-color};
+  --bsdg-bg: #{$table-bg};
+  --bsdg-font-size: var(--#{$prefix}body-font-size);
+  --bsdg-border-color: #{$table-border-color};
+  --bsdg-border-width: #{$table-border-width};
+  --bsdg-border-radius: var(--#{$prefix}border-radius);
 
-  --bsdg-header-bg: var(--bs-tertiary-bg);
-  --bsdg-header-color: var(--bs-emphasis-color);
-  --bsdg-header-border-color: var(--bs-border-color);
-  --bsdg-header-font-weight: 600;
-  --bsdg-header-hover-bg: var(--bs-secondary-bg);
+  --bsdg-header-bg: var(--#{$prefix}tertiary-bg);
+  --bsdg-header-color: var(--bsdg-color);
+  --bsdg-header-border-color: var(--bsdg-border-color);
+  --bsdg-header-font-weight: #{$_bsdg-header-font-weight};
+  --bsdg-header-hover-bg: var(--#{$prefix}secondary-bg);
 
-  /* Same formulas Bootstrap uses for .table-striped / .table-hover. */
-  --bsdg-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.05);
-  --bsdg-hover-bg: rgba(var(--bs-emphasis-color-rgb), 0.075);
-  --bsdg-selected-bg: var(--bs-primary-bg-subtle);
-  --bsdg-selected-color: var(--bs-primary-text-emphasis);
+  // The same tokens as .table-striped / .table-hover.
+  --bsdg-striped-color: #{$table-striped-color};
+  --bsdg-striped-bg: #{$table-striped-bg};
+  --bsdg-hover-color: #{$table-hover-color};
+  --bsdg-hover-bg: #{$table-hover-bg};
+  --bsdg-selected-bg: var(--#{$prefix}primary-bg-subtle);
+  --bsdg-selected-color: var(--#{$prefix}primary-text-emphasis);
 
-  --bsdg-focus-outline-color: rgba(var(--bs-primary-rgb), 0.75);
+  --bsdg-focus-outline-color: rgba(var(--#{$prefix}primary-rgb), 0.75);
   --bsdg-focus-outline-width: 2px;
-  --bsdg-sort-icon-color: var(--bs-secondary-color);
-  --bsdg-sort-icon-active-color: var(--bs-primary);
-  --bsdg-overlay-bg: rgba(var(--bs-body-bg-rgb), 0.6);
-  --bsdg-overlay-color: var(--bs-secondary-color);
-  --bsdg-spinner-color: var(--bs-primary);
+  --bsdg-sort-icon-color: var(--#{$prefix}secondary-color);
+  --bsdg-sort-icon-active-color: var(--#{$prefix}primary);
+  --bsdg-overlay-bg: rgba(var(--#{$prefix}body-bg-rgb), 0.6);
+  --bsdg-overlay-color: var(--#{$prefix}secondary-color);
+  --bsdg-spinner-color: var(--#{$prefix}primary);
 
-  /* Density: standard matches .table, compact matches .table-sm. */
-  --bsdg-cell-padding-y: 0.5rem;
-  --bsdg-cell-padding-x: 0.5rem;
+  // Density: standard matches .table, compact matches .table-sm.
+  --bsdg-cell-padding-y: #{$table-cell-padding-y};
+  --bsdg-cell-padding-x: #{$table-cell-padding-x};
   --bsdg-checkbox-size: 1em;
 
   position: relative;
@@ -53,31 +65,31 @@
   font-size: var(--bsdg-font-size);
   border: var(--bsdg-border-width) solid var(--bsdg-border-color);
   border-radius: var(--bsdg-border-radius);
-  /* clip, not hidden: a hidden box can still be scrolled by scrollIntoView(). */
+  // clip, not hidden: a hidden box can still be scrolled by scrollIntoView().
   overflow: clip;
 }
 
 .bsdg-density-compact {
-  --bsdg-cell-padding-y: 0.25rem;
-  --bsdg-cell-padding-x: 0.25rem;
+  --bsdg-cell-padding-y: #{$table-cell-padding-y-sm};
+  --bsdg-cell-padding-x: #{$table-cell-padding-x-sm};
 }
+// Bootstrap has no roomier table size, so this one is the grid's own.
 .bsdg-density-comfortable {
   --bsdg-cell-padding-y: 0.75rem;
   --bsdg-cell-padding-x: 0.75rem;
 }
 
-/* Header tint from Bootstrap's subtle theme-color tokens (same family as .alert-*, .list-group-item-*). */
-.bsdg-variant-primary   { --bsdg-header-bg: var(--bs-primary-bg-subtle);   --bsdg-header-color: var(--bs-primary-text-emphasis);   --bsdg-header-border-color: var(--bs-primary-border-subtle); }
-.bsdg-variant-secondary { --bsdg-header-bg: var(--bs-secondary-bg-subtle); --bsdg-header-color: var(--bs-secondary-text-emphasis); --bsdg-header-border-color: var(--bs-secondary-border-subtle); }
-.bsdg-variant-success   { --bsdg-header-bg: var(--bs-success-bg-subtle);   --bsdg-header-color: var(--bs-success-text-emphasis);   --bsdg-header-border-color: var(--bs-success-border-subtle); }
-.bsdg-variant-info      { --bsdg-header-bg: var(--bs-info-bg-subtle);      --bsdg-header-color: var(--bs-info-text-emphasis);      --bsdg-header-border-color: var(--bs-info-border-subtle); }
-.bsdg-variant-warning   { --bsdg-header-bg: var(--bs-warning-bg-subtle);   --bsdg-header-color: var(--bs-warning-text-emphasis);   --bsdg-header-border-color: var(--bs-warning-border-subtle); }
-.bsdg-variant-danger    { --bsdg-header-bg: var(--bs-danger-bg-subtle);    --bsdg-header-color: var(--bs-danger-text-emphasis);    --bsdg-header-border-color: var(--bs-danger-border-subtle); }
-.bsdg-variant-light     { --bsdg-header-bg: var(--bs-light-bg-subtle);     --bsdg-header-color: var(--bs-light-text-emphasis);     --bsdg-header-border-color: var(--bs-light-border-subtle); }
-.bsdg-variant-dark      { --bsdg-header-bg: var(--bs-dark-bg-subtle);      --bsdg-header-color: var(--bs-dark-text-emphasis);      --bsdg-header-border-color: var(--bs-dark-border-subtle); }
+// Header tint from Bootstrap's subtle theme-color tokens (same family as .alert-*, .list-group-item-*).
+@each $color in primary, secondary, success, info, warning, danger, light, dark {
+  .bsdg-variant-#{$color} {
+    --bsdg-header-bg: var(--#{$prefix}#{$color}-bg-subtle);
+    --bsdg-header-color: var(--#{$prefix}#{$color}-text-emphasis);
+    --bsdg-header-border-color: var(--#{$prefix}#{$color}-border-subtle);
+  }
+}
 [class*='bsdg-variant-'] { --bsdg-header-hover-bg: var(--bsdg-header-bg); }
 
-/* ---- Layout ------------------------------------------------------------- */
+// ---- Layout -------------------------------------------------------------
 
 .bsdg-main {
   position: relative;
@@ -91,7 +103,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
-  /* Keep keyboard-focused rows from hiding under the sticky header. */
+  // Keep keyboard-focused rows from hiding under the sticky header.
   scroll-padding-top: calc(2 * var(--bsdg-cell-padding-y) + 1.5em + var(--bsdg-border-width));
 }
 
@@ -121,12 +133,12 @@
   min-height: 6rem;
 }
 
-/* ---- Cells -------------------------------------------------------------- */
+// ---- Cells --------------------------------------------------------------
 
 .bsdg-cell,
 .bsdg-header-cell {
-  /* Contains absolutely positioned content (e.g. Bootstrap's .visually-hidden)
-     so it can't escape the scroller and inflate the grid's scroll area. */
+  // Contains absolutely positioned content (e.g. Bootstrap's .visually-hidden)
+  // so it can't escape the scroller and inflate the grid's scroll area.
   position: relative;
   display: flex;
   align-items: center;
@@ -170,14 +182,14 @@
   cursor: default;
 }
 
-/* ---- Header cells & sorting -------------------------------------------- */
+// ---- Header cells & sorting --------------------------------------------
 
 .bsdg-header-cell {
   gap: 0.25rem;
   user-select: none;
 }
 .bsdg-header-cell.bsdg-align-end {
-  /* Sort icon sits on the inner side of right-aligned (numeric) headers. */
+  // Sort icon sits on the inner side of right-aligned (numeric) headers.
   flex-direction: row-reverse;
   justify-content: flex-start;
 }
@@ -201,7 +213,7 @@
   flex-shrink: 0;
   align-items: center;
   color: var(--bsdg-sort-icon-color);
-  font-weight: var(--bs-body-font-weight);
+  font-weight: var(--#{$prefix}body-font-weight);
 }
 
 .bsdg-sort-icon {
@@ -232,10 +244,12 @@
   .bsdg-sort-icon { transition: none; }
 }
 
-/* ---- Rows: striping / hover / selection --------------------------------- */
-/* Layered like Bootstrap tables: base bg, then an inset box-shadow "state" layer. */
+// ---- Rows: striping / hover / selection ---------------------------------
+// Layered like Bootstrap tables: base color and bg, then an "accent" layer
+// (striping) and a "state" layer (hover); the bg layers are inset box-shadows.
 
 .bsdg-row {
+  color: var(--bsdg-row-state-color, var(--bsdg-row-accent-color, var(--bsdg-color)));
   background-color: var(--bsdg-bg);
   border-bottom: var(--bsdg-border-width) solid var(--bsdg-border-color);
   box-shadow: inset 0 0 0 9999px var(--bsdg-row-state-bg, var(--bsdg-row-accent-bg, transparent));
@@ -243,10 +257,13 @@
 .bsdg-row:last-child {
   border-bottom-width: 0;
 }
-.bsdg-striped .bsdg-row-odd {
+// `$table-striped-order` picks which rows are striped, as it does for .table-striped.
+.bsdg-striped .bsdg-row-#{$table-striped-order} {
+  --bsdg-row-accent-color: var(--bsdg-striped-color);
   --bsdg-row-accent-bg: var(--bsdg-striped-bg);
 }
 .bsdg-hover .bsdg-row:hover {
+  --bsdg-row-state-color: var(--bsdg-hover-color);
   --bsdg-row-state-bg: var(--bsdg-hover-bg);
 }
 .bsdg-row-selected {
@@ -263,7 +280,7 @@
   border-inline-end-width: 0;
 }
 
-/* ---- Overlays ----------------------------------------------------------- */
+// ---- Overlays -----------------------------------------------------------
 
 .bsdg-overlay {
   position: absolute;
@@ -272,7 +289,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Sit below the header row. */
+  // Sit below the header row.
   padding-top: calc(2 * var(--bsdg-cell-padding-y) + 1.5em);
   color: var(--bsdg-overlay-color);
 }
@@ -284,7 +301,7 @@
   color: var(--bsdg-spinner-color);
 }
 
-/* ---- Footer ------------------------------------------------------------- */
+// ---- Footer -------------------------------------------------------------
 
 .bsdg-footer {
   display: flex;
@@ -298,7 +315,7 @@
 }
 
 .bsdg-footer-selection {
-  color: var(--bs-secondary-color);
+  color: var(--#{$prefix}secondary-color);
 }
 
 .bsdg-footer-pagination {

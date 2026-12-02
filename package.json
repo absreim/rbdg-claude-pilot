@@ -6,7 +6,8 @@
   "private": true,
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "**/*.scss"
   ],
   "exports": {
     ".": {
@@ -14,6 +15,10 @@
       "default": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./scss/data-grid": {
+      "sass": "./dist/scss/_data-grid.scss",
+      "default": "./dist/scss/_data-grid.scss"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -24,7 +29,7 @@
   },
   "scripts": {
     "dev": "vite --config playground/vite.config.ts",
-    "build": "vite build && tsc -p tsconfig.build.json && node -e \"fs.copyFileSync('src/styles/data-grid.css','dist/styles.css')\"",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/build-styles.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -46,6 +51,7 @@
     "jsdom": "31.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "sass": "1.108.2",
     "typescript": "7.0.2",
     "vite": "8.4.1",
     "vitest": "5.1.2"
